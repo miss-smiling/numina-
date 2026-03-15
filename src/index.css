@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terminal-bg: #09090b;
+  --color-terminal-panel: #121214;
+  --color-terminal-border: #27272a;
+  --color-numina-purple: #8b5cf6;
+  --color-numina-glow: rgba(139, 92, 246, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-terminal-bg text-zinc-400 font-mono antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  .panel-container {
+    @apply bg-terminal-panel border border-terminal-border rounded-lg overflow-hidden relative transition-all duration-300;
+  }
+  
+  .panel-glow {
+    @apply shadow-[0_0_15px_rgba(139,92,246,0.1)];
+  }
+
+  .panel-header {
+    @apply px-4 py-2 border-b border-terminal-border flex items-center justify-between bg-zinc-900/50;
+  }
+
+  .panel-title {
+    @apply text-xs font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-2;
+  }
+
+  .terminal-text {
+    @apply font-mono text-sm leading-relaxed;
+  }
+
+  .glow-text {
+    @apply text-numina-purple drop-shadow-[0_0_8px_rgba(139,92,246,0.5)];
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-700;
+}
